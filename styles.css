@@ -11,6 +11,13 @@
 body {
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 100%);
   background-attachment: fixed;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button,
+.chapter-card,
+.quiz-option-btn {
+  touch-action: manipulation;
 }
 
 /* ---------- Glassmorphism Surfaces ---------- */
@@ -47,11 +54,13 @@ body {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
 
-.chapter-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 36px -10px rgba(14, 116, 144, 0.22),
-    0 6px 0 -1px rgba(186, 230, 253, 0.9);
+@media (hover: hover) {
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 36px -10px rgba(14, 116, 144, 0.22),
+      0 6px 0 -1px rgba(186, 230, 253, 0.9);
+  }
 }
 
 .kbd-chip {
@@ -366,11 +375,13 @@ body {
   transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.quiz-option-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: #38bdf8;
-  background: #ffffff;
-  box-shadow: 0 5px 0 rgba(56, 189, 248, 0.3);
+@media (hover: hover) {
+  .quiz-option-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+    background: #ffffff;
+    box-shadow: 0 5px 0 rgba(56, 189, 248, 0.3);
+  }
 }
 
 .quiz-option-btn:active:not(:disabled) {
@@ -399,6 +410,16 @@ body {
 @keyframes bounceSlow {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
+}
+
+/* ---------- Mobile Compact Polish ---------- */
+@media (max-width: 639px) {
+  .glass-card {
+    border-radius: 1.25rem;
+  }
+  .cloud-layer {
+    opacity: 0.65;
+  }
 }
 
 /* ---------- Accessibility: Reduced Motion ---------- */

@@ -772,14 +772,14 @@
     // Render Prompt Stage
     if (mode === "word_to_meaning") {
       dom.quizPromptStage.innerHTML = `
-        <div class="text-center space-y-3 py-2">
+        <div class="text-center space-y-2 sm:space-y-3 py-1 sm:py-2">
           ${modeStripHtml}
           <div class="inline-flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">${escapeHtml(wordObj.pos)}</span>
           </div>
-          <div class="flex items-center justify-center gap-3 flex-wrap">
+          <div class="flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap">
             <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">${escapeHtml(wordObj.word)}</h3>
-            <button id="btn-prompt-speak" type="button" title="Nghe phát âm (Space)" class="w-11 h-11 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shadow-sm transition hover:scale-105">
+            <button id="btn-prompt-speak" type="button" title="Nghe phát âm (Space)" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shadow-sm transition hover:scale-105">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             </button>
           </div>
@@ -792,15 +792,15 @@
     } else if (mode === "fill_blank") {
       const sentenceHtml = escapeHtml(wordObj.example).replace(
         /___/g,
-        `<span id="fill-blank-slot" class="inline-block min-w-[90px] px-3 py-0.5 mx-1 rounded-xl bg-sky-100/90 border-2 border-dashed border-sky-400 text-sky-700 font-extrabold text-center align-middle">___</span>`
+        `<span id="fill-blank-slot" class="inline-block min-w-[78px] sm:min-w-[90px] px-2.5 sm:px-3 py-0.5 mx-1 rounded-xl bg-sky-100/90 border-2 border-dashed border-sky-400 text-sky-700 font-extrabold text-center align-middle">___</span>`
       );
       dom.quizPromptStage.innerHTML = `
-        <div class="space-y-3 py-1">
+        <div class="space-y-2.5 sm:space-y-3 py-0.5 sm:py-1">
           ${modeStripHtml}
-          <div class="p-4 sm:p-5 rounded-2xl bg-white/80 border border-sky-100 shadow-inner">
-            <p class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed">${sentenceHtml}</p>
+          <div class="p-3 sm:p-5 rounded-2xl bg-white/80 border border-sky-100 shadow-inner">
+            <p class="text-[15px] sm:text-xl font-bold text-slate-800 leading-relaxed">${sentenceHtml}</p>
           </div>
-          <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-xl px-3.5 py-2.5">
+          <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5">
             <span class="font-extrabold text-amber-700 shrink-0">Gợi ý:</span>
             <span class="font-medium">${escapeHtml(wordObj.sentenceMeaning)}</span>
           </div>
@@ -809,13 +809,13 @@
     } else {
       // Mode 3: listen_to_word
       dom.quizPromptStage.innerHTML = `
-        <div class="flex flex-col items-center justify-center py-2 space-y-3">
+        <div class="flex flex-col items-center justify-center py-1 sm:py-2 space-y-2 sm:space-y-3">
           ${modeStripHtml}
-          <div class="flex items-center gap-4">
-            <button id="btn-listen-replay" type="button" class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 hover:scale-105 active:scale-95 transition" title="Nghe lại (Space)">
-              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <div class="flex items-center gap-3.5 sm:gap-4">
+            <button id="btn-listen-replay" type="button" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 hover:scale-105 active:scale-95 transition" title="Nghe lại (Space)">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             </button>
-            <div id="listen-wave" class="sound-wave flex items-center gap-1.5 h-10" aria-hidden="true">
+            <div id="listen-wave" class="sound-wave flex items-center gap-1.5 h-9 sm:h-10" aria-hidden="true">
               <span class="sound-wave-bar"></span>
               <span class="sound-wave-bar"></span>
               <span class="sound-wave-bar"></span>
@@ -823,9 +823,9 @@
               <span class="sound-wave-bar"></span>
             </div>
           </div>
-          <div class="text-center space-y-1">
-            <p class="text-sm font-extrabold text-slate-700">Nghe phát âm và chọn từ tiếng Anh đúng</p>
-            <p class="text-xs text-slate-500 font-semibold">Từ loại: <span class="text-indigo-600 font-bold">${escapeHtml(wordObj.pos)}</span> · Bấm <kbd class="kbd-chip">Space</kbd> để nghe lại</p>
+          <div class="text-center space-y-0.5 sm:space-y-1">
+            <p class="text-xs sm:text-sm font-extrabold text-slate-700">Nghe phát âm và chọn từ tiếng Anh đúng</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">Từ loại: <span class="text-indigo-600 font-bold">${escapeHtml(wordObj.pos)}</span><span class="hidden sm:inline"> · Bấm <kbd class="kbd-chip">Space</kbd> để nghe lại</span></p>
           </div>
         </div>
       `;
@@ -850,8 +850,8 @@
           <button
             type="button"
             data-option-index="${idx}"
-            class="quiz-option-btn rounded-2xl p-4 text-left flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-sky-400">
-            <span class="w-8 h-8 rounded-xl bg-sky-50 border border-sky-200/80 text-sky-700 font-extrabold text-xs flex items-center justify-center shrink-0">
+            class="quiz-option-btn rounded-xl sm:rounded-2xl p-3 sm:p-4 text-left flex items-center gap-2.5 sm:gap-3 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-sky-50 border border-sky-200/80 text-sky-700 font-extrabold text-xs flex items-center justify-center shrink-0">
               ${letter}
             </span>
             <span class="text-sm sm:text-base font-bold text-slate-800 leading-snug flex-1">${escapeHtml(opt.label)}</span>
@@ -986,27 +986,27 @@
       `<strong class="text-sky-700 underline decoration-sky-300 decoration-2 underline-offset-2">$1</strong>`
     );
 
-    dom.quizFeedbackPanel.className = `rounded-2xl p-4 sm:p-5 border transition-all space-y-3 ${panelClass}`;
+    dom.quizFeedbackPanel.className = `rounded-2xl p-3 sm:p-5 border transition-all space-y-2.5 sm:space-y-3 ${panelClass}`;
     dom.quizFeedbackPanel.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
         ${headerBadge}
-        <button id="btn-feedback-speak" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-sm transition">
+        <button id="btn-feedback-speak" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 rounded-xl bg-white/90 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-sm transition">
           🔊 Đọc cả câu
         </button>
       </div>
 
-      <div class="bg-white/85 rounded-xl p-3.5 border border-white space-y-1.5">
+      <div class="bg-white/85 rounded-xl p-3 sm:p-3.5 border border-white space-y-1">
         <div class="flex flex-wrap items-baseline gap-2">
           <span class="text-base sm:text-lg font-extrabold text-slate-800">${escapeHtml(wordObj.word)}</span>
           <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">${escapeHtml(wordObj.pos)}</span>
           <span class="text-sm sm:text-base font-bold text-emerald-700">— ${escapeHtml(wordObj.meaning)}</span>
         </div>
-        <p class="text-sm text-slate-700 font-semibold leading-relaxed">${highlightedSentence}</p>
+        <p class="text-[13px] sm:text-sm text-slate-700 font-semibold leading-relaxed">${highlightedSentence}</p>
         <p class="text-xs text-slate-500 font-medium">${escapeHtml(wordObj.sentenceMeaning)}</p>
       </div>
 
       <div class="flex justify-end">
-        <button id="btn-next-question" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white text-sm font-extrabold shadow-md shadow-sky-500/20 transition flex items-center gap-2">
+        <button id="btn-next-question" type="button" class="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white text-sm font-extrabold shadow-md shadow-sky-500/20 transition flex items-center gap-2">
           <span>${isLastTask ? "Mở Cổng Dịch Chuyển ✦" : "Câu tiếp theo"}</span>
           <span class="hidden sm:inline text-[11px] opacity-85">(Enter)</span>
           <span>→</span>
@@ -1014,6 +1014,9 @@
       </div>
     `;
     dom.quizFeedbackPanel.classList.remove("hidden");
+    if (typeof dom.quizFeedbackPanel.scrollIntoView === "function") {
+      dom.quizFeedbackPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 
     document.getElementById("btn-feedback-speak").addEventListener("click", () => {
       AudioEngine.speakSentence(wordObj.fullSentence);
