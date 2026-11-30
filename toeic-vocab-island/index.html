@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC Island — Học Từ Vựng Part 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Nunito"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen font-sans text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+  <!-- Sky Gradient & Low-Poly Drifting Clouds Background -->
+  <div class="sky-backdrop fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <svg class="cloud-layer cloud-1" viewBox="0 0 240 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="30,72 68,42 115,48 92,76" fill="#FFFFFF" opacity="0.88"/>
+      <polygon points="68,42 118,22 158,46 115,48" fill="#F0F9FF" opacity="0.95"/>
+      <polygon points="115,48 158,46 196,68 148,78" fill="#E0F2FE" opacity="0.86"/>
+      <polygon points="92,76 115,48 148,78" fill="#FFFFFF" opacity="0.92"/>
+      <polygon points="158,46 212,56 196,68" fill="#BAE6FD" opacity="0.72"/>
+    </svg>
+
+    <svg class="cloud-layer cloud-2" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,66 56,36 102,42 78,70" fill="#FFFFFF" opacity="0.8"/>
+      <polygon points="56,36 108,18 146,42 102,42" fill="#FFFFFF" opacity="0.9"/>
+      <polygon points="102,42 146,42 184,64 134,72" fill="#E0F2FE" opacity="0.82"/>
+      <polygon points="78,70 102,42 134,72" fill="#F8FAFC" opacity="0.88"/>
+    </svg>
+
+    <svg class="cloud-layer cloud-3" viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="34,82 76,46 130,52 100,86" fill="#FFFFFF" opacity="0.7"/>
+      <polygon points="76,46 136,20 182,48 130,52" fill="#F0F9FF" opacity="0.78"/>
+      <polygon points="130,52 182,48 228,74 170,88" fill="#E0F2FE" opacity="0.68"/>
+      <polygon points="100,86 130,52 170,88" fill="#FFFFFF" opacity="0.75"/>
+    </svg>
+
+    <svg class="cloud-layer cloud-4" viewBox="0 0 180 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="18,56 50,30 92,36 68,62" fill="#FFFFFF" opacity="0.65"/>
+      <polygon points="50,30 94,16 132,38 92,36" fill="#F8FAFC" opacity="0.72"/>
+      <polygon points="92,36 132,38 162,56 118,64" fill="#E0F2FE" opacity="0.62"/>
+    </svg>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 px-4 pt-3 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl glass-pill rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <button id="btn-brand-home" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center shadow-sm shadow-sky-400/30 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12,2 21,8 12,13 3,8" opacity="0.95"/>
+            <polygon points="3,8 12,13 12,22 5,16" opacity="0.75"/>
+            <polygon points="21,8 12,13 12,22 19,16" opacity="0.6"/>
+          </svg>
+        </span>
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-800 leading-none">TOEIC Island</span>
+          <span class="block text-[11px] font-semibold text-sky-700/80 mt-0.5">Part 7 Vocabulary Studio</span>
+        </div>
+      </button>
+
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Global Progress Pill -->
+        <div id="header-mastery-pill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50/90 border border-sky-200/70 text-xs font-bold text-sky-800">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="header-mastery-text">0 / 300 từ</span>
+        </div>
+
+        <!-- Speech Speed Toggle -->
+        <button id="btn-toggle-rate" type="button" title="Tốc độ đọc tiếng Anh" class="px-2.5 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 transition shadow-sm">
+          <span id="rate-label">1.0x</span>
+        </button>
+
+        <!-- Auto-read Full Sentence Toggle -->
+        <button id="btn-toggle-autospeak" type="button" title="Tự động đọc câu ví dụ sau khi trả lời" class="px-2.5 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-700 transition shadow-sm flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6L8 10H4v4h4l4 4V6z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19 6a9 9 0 0 1 0 12"/></svg>
+          <span class="hidden md:inline" id="autospeak-label">Đọc câu: Bật</span>
+        </button>
+
+        <!-- SFX Mute/Unmute Toggle -->
+        <button id="btn-toggle-sfx" type="button" title="Bật / tắt âm thanh phản hồi" class="p-2 rounded-xl bg-white/80 hover:bg-white border border-slate-200/80 text-slate-700 transition shadow-sm" aria-label="Bật hoặc tắt âm thanh">
+          <span id="sfx-icon-wrap"></span>
+        </button>
+
+        <!-- Import .md Button -->
+        <button id="btn-open-import" type="button" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/25 hover:shadow-lg transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Nhập file .md</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Container -->
+  <main class="mx-auto max-w-6xl px-4 pt-5 pb-14 sm:px-6 lg:px-8">
+
+    <!-- ==================== VIEW 1: CHAPTER MAP ==================== -->
+    <section id="view-map" class="space-y-8">
+      <!-- Hero Island Banner -->
+      <div class="glass-card p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-6 space-y-4 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/90 text-sky-800 text-xs font-bold border border-sky-200/80">
+            <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+            Isometric 3D Vocab Adventure
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-800 leading-tight">
+            Chinh phục 300 từ vựng <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-emerald-600">TOEIC Part 7</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Mỗi câu trả lời đúng sẽ gieo mầm cây xanh trên hòn đảo nổi của bạn. Hoàn thành 100% chương học để thắp sáng <strong>Cổng dịch chuyển</strong>!
+          </p>
+
+          <!-- Overall Progress Strip -->
+          <div class="bg-white/70 rounded-2xl p-4 border border-white/90 shadow-inner space-y-2.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700">
+              <span>Tiến độ toàn hành trình</span>
+              <span id="map-overall-percent" class="text-sky-700">0%</span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="map-overall-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-semibold pt-0.5">
+              <span id="map-overall-words">0 / 300 từ đã thuộc</span>
+              <span id="map-completed-chapters">0 / 15 cổng đã mở</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="btn-quick-continue" type="button" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-sm font-extrabold shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 transition">
+              Bắt đầu học ngay →
+            </button>
+            <button id="btn-hero-import" type="button" class="px-4 py-3 rounded-2xl bg-white/85 hover:bg-white text-slate-700 text-sm font-bold border border-slate-200/80 shadow-sm transition">
+              + Thêm bộ từ .md
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center">
+          <div id="map-island-slot" class="w-full max-w-[420px] h-[250px] sm:h-[310px] flex items-center justify-center"></div>
+        </div>
+      </div>
+
+      <!-- Section Filter Pills -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Bản đồ các Chương học</h2>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium">Chọn một hòn đảo chuyên đề để bắt đầu luyện tập ngẫu nhiên 3 dạng bài</p>
+        </div>
+        <div id="section-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+      </div>
+
+      <!-- Chapters Container -->
+      <div id="chapters-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ / STUDY ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Quiz Sub-header -->
+      <div class="glass-pill rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="btn-back-map" type="button" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-slate-200/80 text-xs sm:text-sm font-bold text-slate-700 shadow-sm transition shrink-0">
+            ← Bản đồ
+          </button>
+          <div class="min-w-0">
+            <p id="quiz-section-label" class="text-[11px] font-bold uppercase tracking-wider text-sky-700 truncate"></p>
+            <h2 id="quiz-chapter-title" class="text-sm sm:text-base font-extrabold text-slate-800 truncate"></h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div id="quiz-streak-pill" class="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs font-extrabold text-amber-700">
+            <span>🔥</span>
+            <span id="quiz-streak-count">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs font-extrabold text-emerald-700">
+            <span id="quiz-progress-count">0 / 20</span>
+          </div>
+          <button id="btn-reset-chapter-inline" type="button" title="Học lại từ đầu chương này" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-rose-50 hover:text-rose-600 border border-slate-200/80 text-xs font-bold text-slate-600 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="h-2.5 w-full rounded-full bg-white/60 backdrop-blur-sm border border-white/80 overflow-hidden shadow-inner">
+        <div id="quiz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-500 transition-all duration-500" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Study Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Live Island Column -->
+        <div class="lg:col-span-5 glass-card p-4 sm:p-5 flex flex-col items-center">
+          <div id="quiz-island-slot" class="w-full max-w-[380px] h-[200px] sm:h-[240px] lg:h-[310px] flex items-center justify-center"></div>
+          <div class="w-full mt-2 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-600">
+            <span id="island-flora-status">🌱 Đảo đang chờ mầm xanh...</span>
+            <span id="island-portal-status" class="text-sky-700 font-bold">Cổng: 0%</span>
+          </div>
+        </div>
+
+        <!-- Quiz Card Column -->
+        <div class="lg:col-span-7">
+          <!-- Active Question Card -->
+          <div id="quiz-question-card" class="glass-card p-5 sm:p-8 space-y-6">
+            <!-- Top Question Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="quiz-mode-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-200"></span>
+                <span id="quiz-retry-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">↻ Ôn lại</span>
+              </div>
+              <span id="quiz-queue-remaining" class="text-xs font-bold text-slate-500"></span>
+            </div>
+
+            <!-- Question Prompt Stage -->
+            <div id="quiz-prompt-stage" class="min-h-[120px] flex flex-col justify-center"></div>
+
+            <!-- 4 Answer Options Grid -->
+            <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <!-- Feedback Banner (After Answer) -->
+            <div id="quiz-feedback-panel" class="hidden rounded-2xl p-4 sm:p-5 border transition-all space-y-3"></div>
+
+            <!-- Keyboard Shortcuts Helper (Desktop) -->
+            <div class="hidden sm:flex items-center justify-between text-[11px] font-semibold text-slate-500 pt-2 border-t border-slate-200/60">
+              <span>Phím tắt: <kbd class="kbd-chip">1</kbd>-<kbd class="kbd-chip">4</kbd> hoặc <kbd class="kbd-chip">A</kbd>-<kbd class="kbd-chip">D</kbd> chọn đáp án</span>
+              <span><kbd class="kbd-chip">Space</kbd> nghe phát âm · <kbd class="kbd-chip">Enter</kbd> câu tiếp theo</span>
+            </div>
+          </div>
+
+          <!-- Completion Summary Card (Shown at 100%) -->
+          <div id="quiz-complete-card" class="hidden glass-card p-6 sm:p-9 text-center space-y-6">
+            <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-sky-400/35 animate-bounce-slow">
+              <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+            </div>
+
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Cổng dịch chuyển đã mở!</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Hoàn thành 100% chương học!</h3>
+              <p id="complete-chapter-name" class="text-sm sm:text-base text-slate-600 font-semibold"></p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+              <div class="bg-white/80 rounded-2xl p-3 border border-white shadow-sm">
+                <div id="stat-mastered" class="text-xl sm:text-2xl font-extrabold text-emerald-600">20</div>
+                <div class="text-[11px] font-bold text-slate-500">Từ đã thuộc</div>
+              </div>
+              <div class="bg-white/80 rounded-2xl p-3 border border-white shadow-sm">
+                <div id="stat-accuracy" class="text-xl sm:text-2xl font-extrabold text-sky-600">100%</div>
+                <div class="text-[11px] font-bold text-slate-500">Chính xác</div>
+              </div>
+              <div class="bg-white/80 rounded-2xl p-3 border border-white shadow-sm">
+                <div id="stat-retries" class="text-xl sm:text-2xl font-extrabold text-amber-600">0</div>
+                <div class="text-[11px] font-bold text-slate-500">Lượt ôn lại</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button id="btn-complete-reset" type="button" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold border border-slate-200 shadow-sm transition">
+                ↻ Học lại / Reset chương
+              </button>
+              <button id="btn-complete-next" type="button" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white text-sm font-extrabold shadow-lg shadow-sky-500/25 transition">
+                Sang chương tiếp theo →
+              </button>
+              <button id="btn-complete-map" type="button" class="px-5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-bold border border-emerald-200 transition">
+                Về bản đồ đảo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: IMPORT .MD FILE ==================== -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="glass-card w-full max-w-xl p-6 sm:p-7 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="import-modal-title" class="text-xl font-extrabold text-slate-800">Nhập bộ từ vựng từ file .md</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Hỗ trợ bảng Markdown chuẩn TOEIC (`| # | Từ | Từ loại | Nghĩa |`) hoặc danh sách gạch đầu dòng.</p>
+        </div>
+        <button id="btn-close-import" type="button" class="p-2 rounded-xl hover:bg-slate-200/60 text-slate-500 hover:text-slate-800 transition" aria-label="Đóng">
+          ✕
+        </button>
+      </div>
+
+      <!-- Dropzone -->
+      <label id="import-dropzone" class="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/70 hover:bg-sky-100/70 cursor-pointer transition text-center">
+        <input id="import-file-input" type="file" accept=".md,.markdown,.txt,text/markdown" class="hidden" />
+        <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-sky-600">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <span class="text-sm font-extrabold text-slate-700">Chọn hoặc kéo thả file `.md` vào đây</span>
+        <span class="text-xs text-slate-500">Dữ liệu được lưu ngay trên trình duyệt (`localStorage`)</span>
+      </label>
+
+      <!-- Format Hint -->
+      <div class="rounded-2xl bg-slate-900/90 text-slate-100 p-4 text-xs font-mono overflow-x-auto space-y-1.5">
+        <div class="text-sky-300 font-sans font-bold text-[11px] uppercase tracking-wider">Định dạng mẫu được hỗ trợ:</div>
+        <pre class="leading-relaxed text-[11px] text-slate-200">## Tên phần lớn
+### Chủ đề 1: Tên chương
+| # | Từ / Cụm từ | Từ loại | Nghĩa |
+| --- | --- | --- | --- |
+| 1 | negotiate | v | đàm phán |</pre>
+      </div>
+
+      <!-- Preview Box -->
+      <div id="import-preview" class="hidden rounded-2xl bg-white/85 border border-emerald-200 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-extrabold text-emerald-700" id="import-preview-title">Đã đọc thành công!</span>
+          <span class="text-xs font-bold text-slate-500" id="import-preview-count"></span>
+        </div>
+        <ul id="import-preview-list" class="text-xs text-slate-600 space-y-1 max-h-32 overflow-y-auto"></ul>
+      </div>
+
+      <p id="import-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="btn-cancel-import" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 transition">
+          Hủy
+        </button>
+        <button id="btn-confirm-import" type="button" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-extrabold shadow-md transition">
+          Thêm vào bản đồ đảo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic script loading order for 100% file:// compatibility -->
+  <script src="data/part1-announcement.js"></script>
+  <script src="data/part2-advertisement.js"></script>
+  <script src="data/part3-article.js"></script>
+  <script src="data/part4-email.js"></script>
+  <script src="data/part5-form.js"></script>
+  <script src="data/index.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/island.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
